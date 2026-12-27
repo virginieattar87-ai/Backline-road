@@ -749,6 +749,24 @@
  urgent: true,
  details: formData.get('details') || "Contactez directement la régie pour les horaires précis."
  };
+  fetch('https://api.web3forms.com/submit', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    access_key: 'dd8f4d57-a839-41e6-806d-fb3a75c9cc88',
+    subject: 'Nouvelle mission BACKLINE ROAD : ' + (newMission.title || 'Sans titre'),
+    from_name: 'BACKLINE ROAD',
+    titre: newMission.title,
+    secteur: newMission.sector,
+    permis: newMission.permis,
+    vehicule: newMission.vehicle,
+    ville: newMission.city,
+    dates: newMission.dates,
+    cachet: newMission.pay,
+    societe: newMission.company,
+    details: newMission.details
+  })
+}).catch(() => {});
 
  missions.unshift(newMission);
  e.target.reset();
