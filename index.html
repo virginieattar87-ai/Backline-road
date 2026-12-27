@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>BACKLINE ROAD — Chauffeurs PL / SPL Spectacle & Événementiel</title>
+ <!-- Google Fonts : Plus Jakarta Sans & Inter -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+ <!-- Tailwind CSS -->
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script>
+ tailwind.config = {
+ darkMode: 'class',
+ theme: {
+ extend: {
+ fontFamily: {
+ sans: ['Inter', 'sans-serif'],
+ display: ['Plus Jakarta Sans', 'sans-serif'],
+ },
+ colors: {
+ obsidian: '#0B0D12',
+ surface: '#151922',
+ surfaceHover: '#1C222E',
+ borderDark: '#262C3A',
+ amberGlow: '#F59E0B',
+ }
+ }
+ }
+ }
+ </script>
+ <style>
+ body {
+ background-color: #0B0D12;
+ color: #F3F4F6;
+ -webkit-tap-highlight-color: transparent;
+ }
+ .font-display {
+ font-family: 'Plus Jakarta Sans', sans-serif;
+ }
+ ::-webkit-scrollbar {
+ width: 6px;
+ height: 6px;
+ }
+ ::-webkit-scrollbar-track {
+ background: #0B0D12;
+ }
+ ::-webkit-scrollbar-thumb {
+ background: #262C3A;
+ border-radius: 9999px;
+ }
+ ::-webkit-scrollbar-thumb:hover {
+ background: #374151;
+ }
+ </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-300">
+
+ <!-- Bandeau d'information lancement -->
+ <div class="bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-emerald-500/15 border-b border-amber-500/20 px-4 py-2 text-xs text-amber-200/90 flex flex-wrap items-center justify-between gap-2">
+ <div class="flex items-center gap-2">
+ <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+ <span><strong>Ouverture des inscriptions Chauffeurs PL & SPL :</strong> Référencez votre profil gratuitement pour les prochaines tournées et événements.</span>
+ </div>
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfueLoo9Q3jFeXoVS0h-rG_A-fLOoVEev5kVfxo2b9XlQODOw/viewform" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 underline font-bold transition">
+ S'inscrire maintenant →
+ </a>
+ </div>
+
+ <!-- Header & Navigation Sticky Ultra-Fluide -->
+ <header class="sticky top-0 z-40 bg-[#0B0D12]/90 backdrop-blur-md border-b border-[#262C3A]">
+ <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+ 
+ <!-- Logo & Identité -->
+ <div class="flex items-center justify-between">
+ <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('missions')">
+ <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-[#0B0D12]">
+ <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M10 17h4V5H2v12h3"/>
+ <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/>
+ <path d="M14 17h1"/>
+ <circle cx="7.5" cy="17.5" r="2.5"/>
+ <circle cx="17.5" cy="17.5" r="2.5"/>
+ </svg>
+ </div>
+ <div>
+ <div class="flex items-center gap-2">
+ <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">
+ BACKLINE <span class="text-amber-400">ROAD</span>
+ </h1>
+ <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+ PL / SPL
+ </span>
+ </div>
+ <p class="text-[11px] sm:text-xs text-gray-400">
+ Logistique Spectacle, Concerts, Mode & Événementiel
+ </p>
+ </div>
+ </div>
+
+ <!-- Bouton rapide mobile -->
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfueLoo9Q3jFeXoVS0h-rG_A-fLOoVEev5kVfxo2b9XlQODOw/viewform" target="_blank" rel="noopener noreferrer" class="md:hidden px-3 py-2 rounded-xl bg-amber-500 text-[#0B0D12] font-bold text-xs shadow-md shadow-amber-500/20 active:scale-95 transition">
+ + M'inscrire
+ </a>
+ </div>
+
+ <!-- Barre de navigation à 3 onglets instantanés -->
+ <nav class="grid grid-cols-3 gap-1.5 bg-[#151922] p-1 rounded-xl border border-[#262C3A]" role="tablist">
+ <button id="tab-missions" onclick="switchTab('missions')" class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-[#0B0D12] shadow-sm">
+ <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+ <span>Courses & Tournées</span>
+ <span id="badge-missions-count" class="px-1.5 py-0.2 text-[10px] rounded-full bg-[#0B0D12]/20 font-bold">5</span>
+ </button>
+
+ <button id="tab-drivers" onclick="switchTab('drivers')" class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-300 hover:text-white transition-all">
+ <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+ <span>Chauffeurs</span>
+ <span id="badge-drivers-count" class="px-1.5 py-0.2 text-[10px] rounded-full bg-white/10 font-bold">6</span>
+ </button>
+
+ <button id="tab-register" onclick="switchTab('register')" class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-300 hover:text-white transition-all">
+ <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+ <span>Inscription / Publier</span>
+ </button>
+ </nav>
+ </div>
+ </header>
+
+ <!-- Contenu Principal -->
+ <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+ <!-- VUE 1 : COURSES & TOURNÉES DISPONIBLES -->
+ <section id="view-missions" class="space-y-6">
+ <div class="bg-gradient-to-br from-[#151922] via-[#151922] to-amber-950/20 border border-[#262C3A] rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+ <div class="space-y-1.5">
+ <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+ <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+ Missions mises à jour • CDDU / Cachets / Indépendants (avec ou sans véhicule)
+ </div>
+ <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+ Trouvez votre prochaine tournée ou prestation événementielle
+ </h2>
+ <p class="text-sm text-gray-400 max-w-2xl">
+ Concerts, Fashion Week, congrès internationaux ou tournages : inscrivez votre profil chauffeur pour recevoir directement les propositions des entreprises de transport.
+ </p>
+ </div>
+ <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfueLoo9Q3jFeXoVS0h-rG_A-fLOoVEev5kVfxo2b9XlQODOw/viewform" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B0D12] font-bold text-sm transition shadow-lg shadow-amber-500/20 active:scale-95">
+ Créer ma fiche chauffeur (30s)
+ </a>
+ <button onclick="openQuickPostMission()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#1C222E] hover:bg-[#252D3D] text-white border border-[#262C3A] font-semibold text-sm transition active:scale-95">
+ + Publier une course
+ </button>
+ </div>
+ </div>
+
+ <!-- Barre de filtres rapides -->
+ <div class="bg-[#151922] border border-[#262C3A] rounded-2xl p-4 space-y-3">
+ <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+ <div>
+ <label class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Permis requis</label>
+ <select id="filter-mission-permis" onchange="renderMissions()" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+ <option value="ALL">Tous les permis (C & CE)</option>
+ <option value="CE">Permis CE (Super Poids Lourd / Semi)</option>
+ <option value="C">Permis C (Porteur / Hayon)</option>
+ </select>
+ </div>
+ <div>
+ <label class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Univers Spectacle</label>
+ <select id="filter-mission-sector" onchange="renderMissions()" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+ <option value="ALL">Tous les événements</option>
+ <option value="Concert & Festival">Concert & Festival</option>
+ <option value="Défilé de Mode">Défilé de Mode / Luxe</option>
+ <option value="Conférence & Congrès">Conférence & Congrès</option>
+ <option value="Cinéma & TV">Cinéma & Plateau TV</option>
+ </select>
+ </div>
+ <div>
+ <label class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ville / Région de départ</label>
+ <input id="filter-mission-city" type="text" oninput="renderMissions()" placeholder="Ex: Paris, Lyon, Cannes..." class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500" />
+ </div>
+ </div>
+ </div>
+
+ <div id="missions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+ </section>
+
+ <!-- VUE 2 : ANNUAIRE DES CHAUFFEURS DISPONIBLES -->
+ <section id="view-drivers" class="hidden space-y-6">
+ <div class="bg-[#151922] border border-[#262C3A] rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+ <div>
+ <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+ Annuaire des Chauffeurs PL & SPL du Spectacle
+ </h2>
+ <p class="text-sm text-gray-400 mt-1">
+ Chauffeurs habitués aux contraintes horaires de nuit, accès Zénith, Palais des Festivals et montage décors.
+ </p>
+ </div>
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfueLoo9Q3jFeXoVS0h-rG_A-fLOoVEev5kVfxo2b9XlQODOw/viewform" target="_blank" rel="noopener noreferrer" class="text-center px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B0D12] font-bold text-sm transition shrink-0">
+ + Ajouter mon profil chauffeur
+ </a>
+ </div>
+
+ <div class="bg-[#151922] border border-[#262C3A] rounded-2xl p-4">
+ <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+ <div>
+ <label class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Disponibilité</label>
+ <select id="filter-driver-avail" onchange="renderDrivers()" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+ <option value="ALL">Tous les chauffeurs</option>
+ <option value="AVAILABLE">Disponibles immédiatement</option>
+ <option value="ON_TOUR">En tournée (prochainement dispo)</option>
+ </select>
+ </div>
+ <div>
+ <label class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Catégorie Permis</label>
+ <select id="filter-driver-permis" onchange="renderDrivers()" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+ <option value="ALL">Permis C et CE</option>
+ <option value="CE">Permis CE (Super Lourd)</option>
+ <option value="C">Permis C (Poids Lourd)</option>
+ </select>
+ </div>
+ <div>
+ <label class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Région / Spécialité</label>
+ <input id="filter-driver-search" type="text" oninput="renderDrivers()" placeholder="Ex: Paris, Tourbus, Hayon, Mode..." class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500" />
+ </div>
+ </div>
+ </div>
+
+ <div id="drivers-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+ </section>
+
+ <!-- VUE 3 : INSCRIPTION CHAUFFEUR (GOOGLE FORMS) & PUBLICATION COURSE -->
+ <section id="view-register" class="hidden max-w-2xl mx-auto space-y-5">
+ <div class="bg-[#151922] p-1.5 rounded-2xl border border-[#262C3A] grid grid-cols-2 gap-1.5">
+ <button id="form-switch-driver" onclick="switchRegisterMode('driver')" class="py-2.5 px-4 rounded-xl text-sm font-bold transition bg-amber-500 text-[#0B0D12]">
+ Je suis Chauffeur PL / SPL
+ </button>
+ <button id="form-switch-mission" onclick="switchRegisterMode('mission')" class="py-2.5 px-4 rounded-xl text-sm font-bold transition text-gray-300 hover:text-white">
+ Je cherche un Chauffeur (Prod)
+ </button>
+ </div>
+
+ <!-- BLOC 1 : INSCRIPTION CHAUFFEUR OFFICIELLE (LIEN GOOGLE FORMS DIRECT) -->
+ <div id="driver-form" class="bg-[#151922] border border-[#262C3A] rounded-2xl p-6 sm:p-8 space-y-5 text-center">
+ <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+ <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+ <circle cx="8.5" cy="7" r="4"/>
+ <polyline points="17 11 19 13 23 9"/>
+ </svg>
+ </div>
+
+ <div class="space-y-2">
+ <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+ Inscription gratuite • 100 % enregistrée
+ </span>
+ <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+ Référencer mon profil Chauffeur PL / SPL
+ </h2>
+ <p class="text-sm text-gray-400 max-w-lg mx-auto leading-relaxed">
+ Indiquez vos permis (C, CE), votre statut (intermittent ou indépendant, avec ou sans véhicule), votre région de départ et vos disponibilités pour être contacté directement.
+ </p>
+ </div>
+
+ <div class="bg-[#0B0D12] border border-[#262C3A] rounded-xl p-4 text-left text-xs text-gray-300 space-y-2 max-w-md mx-auto">
+ <div class="flex items-center gap-2">
+ <span class="text-emerald-400 font-bold">✓</span>
+ <span>Permis C / CE, FIMO / FCO & Carte Conducteur</span>
+ </div>
+ <div class="flex items-center gap-2">
+ <span class="text-emerald-400 font-bold">✓</span>
+ <span>Intermittent du spectacle ou Indépendant (avec ou sans camion)</span>
+ </div>
+ <div class="flex items-center gap-2">
+ <span class="text-emerald-400 font-bold">✓</span>
+ <span>Choix de votre région et de vos disponibilités</span>
+ </div>
+ </div>
+
+ <div class="pt-2">
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfueLoo9Q3jFeXoVS0h-rG_A-fLOoVEev5kVfxo2b9XlQODOw/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B0D12] font-display font-bold text-base transition shadow-lg shadow-amber-500/20 active:scale-[0.99]">
+ <span>Ouvrir le formulaire d'inscription Chauffeur</span>
+ <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+ </a>
+ <p class="text-[11px] text-gray-500 mt-3">
+ Le formulaire sécurisé s'ouvre dans un nouvel onglet (moins d'une minute).
+ </p>
+ </div>
+ </div>
+
+ <!-- BLOC 2 : PUBLIER UNE COURSE / TOURNÉE -->
+ <form id="mission-form" onsubmit="handleMissionSubmit(event)" class="hidden bg-[#151922] border border-[#262C3A] rounded-2xl p-5 sm:p-7 space-y-4">
+ <div class="border-b border-[#262C3A] pb-4">
+ <h2 class="font-display text-xl font-bold text-white">Publier une Course ou Tournée</h2>
+ <p class="text-xs sm:text-sm text-gray-400 mt-1">
+ Diffusez votre besoin auprès des chauffeurs PL/SPL disponibles immédiatement.
+ </p>
+ </div>
+
+ <div>
+ <label class="block text-xs font-semibold text-gray-300 mb-1.5">Titre de la mission / Événement *</label>
+ <input required name="title" type="text" placeholder="Ex: Défilé Haute Couture — Navettes décors & podium" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+ </div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <label class="block text-xs font-semibold text-gray-300 mb-1.5">Secteur *</label>
+ <select required name="sector" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+ <option value="Concert & Festival">Concert & Festival</option>
+ <option value="Défilé de Mode">Défilé de Mode / Luxe</option>
+ <option value="Conférence & Congrès">Conférence & Congrès</option>
+ <option value="Cinéma & TV">Cinéma & Plateau TV</option>
+ </select>
+ </div>
+ <div>
+ <label class="block text-xs font-semibold text-gray-300 mb-1.5">Permis & Véhicule *</label>
+ <select required name="permis" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+ <option value="CE">Permis CE — Semi-remorque / SPL</option>
+ <option value="C">Permis C — Porteur Hayon / PL</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <label class="block text-xs font-semibold text-gray-300 mb-1.5">Ville de départ *</label>
+ <input required name="city" type="text" placeholder="Ex: Paris / Le Bourget" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+ </div>
+ <div>
+ <label class="block text-xs font-semibold text-gray-300 mb-1.5">Dates & Durée *</label>
+ <input required name="dates" type="text" placeholder="Ex: 14 au 18 Mai (5 cachets)" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+ </div>
+ </div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <label class="block text-xs font-semibold text-gray-300 mb-1.5">Rémunération / Cachet *</label>
+ <input required name="pay" type="text" placeholder="Ex: 260€ brut / cachet + défraiements" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+ </div>
+ <div>
+ <label class="block text-xs font-semibold text-gray-300 mb-1.5">Production / Régisseur *</label>
+ <input required name="company" type="text" placeholder="Ex: Backstage Event Prod" class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+ </div>
+ </div>
+
+ <div>
+ <label class="block text-xs font-semibold text-gray-300 mb-1.5">Détails logistiques (horaires, type de caisse, accès)</label>
+ <textarea name="details" rows="2" placeholder="Ex: Semi fourgon hayon, chargement entrepôt Gonesse, livraison Palais de Tokyo." class="w-full bg-[#0B0D12] border border-[#262C3A] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+ </div>
+
+ <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B0D12] font-display font-bold text-sm sm:text-base transition shadow-lg shadow-amber-500/20 active:scale-[0.99]">
+ Publier l'annonce immédiatement
+ </button>
+ </form>
+ </section>
+
+ </main>
+
+ <!-- MODALE : POSTULER / CONTACTER UN CHAUFFEUR -->
+ <div id="action-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div class="bg-[#151922] border border-[#262C3A] w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 space-y-4 shadow-2xl">
+ <div class="flex items-start justify-between gap-3">
+ <div>
+ <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-1.5">
+ Candidature Express
+ </span>
+ <h3 id="modal-title" class="font-display text-lg font-bold text-white leading-snug">
+ Titre de l'action
+ </h3>
+ <p id="modal-subtitle" class="text-xs text-gray-400 mt-0.5">
+ Sous-titre
+ </p>
+ </div>
+ <button onclick="closeModal()" class="p-2 rounded-xl bg-[#0B0D12] text-gray-400 hover:text-white border border-[#262C3A]">
+ ✕
+ </button>
+ </div>
+
+ <div class="bg-[#0B0D12] border border-[#262C3A] rounded-xl p-4 space-y-3">
+ <p class="text-xs text-gray-300 leading-relaxed">
+ Pour postuler ou être mis en relation immédiatement, enregistrez votre profil chauffeur via notre formulaire officiel (si ce n'est pas encore fait) :
+ </p>
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfueLoo9Q3jFeXoVS0h-rG_A-fLOoVEev5kVfxo2b9XlQODOw/viewform" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B0D12] font-display font-bold text-sm transition shadow-lg shadow-amber-500/20">
+ Accéder au formulaire Chauffeur →
+ </a>
+ </div>
+ </div>
+ </div>
+
+ <!-- Notification Toast Flottante -->
+ <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-emerald-500 text-[#0B0D12] font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl transition-all">
+ <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+ <span id="toast-message">Action confirmée !</span>
+ </div>
+
+ <!-- Footer simple -->
+ <footer class="border-t border-[#262C3A] py-6 px-4 text-center text-xs text-gray-500">
+ <p class="font-semibold text-gray-400">BACKLINE ROAD — La plateforme des chauffeurs PL & SPL du spectacle vivant et de l'événementiel</p>
+ <p class="mt-1">Concerts • Festivals • Défilés de Mode • Conférences • Tournages</p>
+ </footer>
+
+ <script>
+ const missions = [
+ {
+ id: 1,
+ title: "Fashion Week Paris — Navettes Décors, Podium & Lumière",
+ sector: "Défilé de Mode",
+ permis: "CE",
+ vehicle: "Semi-remorque fourgon hayon",
+ city: "Paris / Pantin (93)",
+ dates: "28 Sept. au 04 Oct. (7 cachets)",
+ pay: "275€ brut / cachet + panier",
+ company: "Maison Couture Production",
+ urgent: true,
+ details: "Livraisons de nuit sur sites prestigieux (Grand Palais, Palais de Tokyo). Maîtrise des mises à quai serrées exigée."
+ },
+ {
+ id: 2,
+ title: "Tournée Zénith Automne (12 dates) — Backline & Son",
+ sector: "Concert & Festival",
+ permis: "CE",
+ vehicle: "Semi-remorque 13m60",
+ city: "Départ Lyon (69)",
+ dates: "10 Oct. au 28 Oct. (15 cachets)",
+ pay: "285€ brut / cachet + hôtel & per diem",
+ company: "LiveTour Logistique",
+ urgent: true,
+ details: "Équipe de 4 semis. Conduite de nuit après démontage. Ambiance tournée pro, FIMO/FCO et carte conducteur à jour."
+ },
+ {
+ id: 3,
+ title: "Sommet International & Congrès — Régie Audiovisuelle",
+ sector: "Conférence & Congrès",
+ permis: "C",
+ vehicle: "Porteur 19T Hayon",
+ city: "Cannes (06)",
+ dates: "15 Nov. au 19 Nov. (5 cachets)",
+ pay: "245€ brut / cachet + repas",
+ company: "Riviera Event Tech",
+ urgent: false,
+ details: "Transport de flight-cases écrans LED et sonorisation depuis entrepôt Carros vers le Palais des Festivals."
+ },
+ {
+ id: 4,
+ title: "Tournage Série & Plateau TV — Camion Loges & Groupe Électrogène",
+ sector: "Cinéma & TV",
+ permis: "C",
+ vehicle: "Porteur 26T",
+ city: "Saint-Denis (93)",
+ dates: "Dès lundi — 6 jours",
+ pay: "250€ brut / jour (CDDU)",
+ company: "Studio Lumière Cinéma",
+ urgent: false,
+ details: "Mise en place base vie technique sur décors extérieurs en Île-de-France. Horaires décalés."
+ },
+ {
+ id: 5,
+ title: "Festival Électro Indoor — Scène & Structures Ponts",
+ sector: "Concert & Festival",
+ permis: "CE",
+ vehicle: "Semi-plateau / Tautliner",
+ city: "Nantes (44)",
+ dates: "Week-end prochain (3 cachets)",
+ pay: "270€ brut / cachet",
+ company: "Ouest Scène Prestataire",
+ urgent: true,
+ details: "Aide au débâchage et déchargement chariot élévateur sur site Parc Expo."
+ }
+ ];
+
+ const drivers = [
+ {
+ id: 101,
+ name: "Karim B.",
+ permis: "CE",
+ region: "Île-de-France (Paris / 91)",
+ status: "Intermittent (CDDU)",
+ available: true,
+ experience: "11 ans spectacle",
+ specialties: "Fashion Week, Semi-hayon, Accès Paris centre, FIMO/FCO OK"
+ },
+ {
+ id: 102,
+ name: "Nicolas M.",
+ permis: "CE",
+ region: "Auvergne-Rhône-Alpes (Lyon)",
+ status: "Intermittent & Indépendant",
+ available: true,
+ experience: "14 ans tournées",
+ specialties: "Tournées Zénith, Semi-plateau, Europe, CACES grue auxiliaire"
+ },
+ {
+ id: 103,
+ name: "Sarah D.",
+ permis: "C",
+ region: "Île-de-France (Paris)",
+ status: "Intermittent (CDDU)",
+ available: true,
+ experience: "7 ans événementiel",
+ specialties: "Défilés de mode, Porteur 19T/26T hayon, Palais des Congrès"
+ },
+ {
+ id: 104,
+ name: "Stéphane L.",
+ permis: "CE",
+ region: "PACA (Marseille / Cannes)",
+ status: "Indépendant / Société",
+ available: false,
+ experience: "16 ans live",
+ specialties: "Festivals été, Congrès Cannes/Monaco, Conduite de nuit"
+ },
+ {
+ id: 105,
+ name: "Youssef A.",
+ permis: "CE",
+ region: "Hauts-de-France (Lille)",
+ status: "Intermittent (CDDU)",
+ available: true,
+ experience: "9 ans spectacle",
+ specialties: "Tournées France/Belgique, Son & Lumière, Semi fourgon"
+ },
+ {
+ id: 106,
+ name: "Julien R.",
+ permis: "C",
+ region: "Nouvelle-Aquitaine (Bordeaux)",
+ status: "Intermittent (CDDU)",
+ available: true,
+ experience: "6 ans cinéma & concert",
+ specialties: "Camion loges cinéma, Porteur hayon, Régie extérieure"
+ }
+ ];
+
+ function switchTab(tabName) {
+ const views = ['missions', 'drivers', 'register'];
+ views.forEach(v => {
+ document.getElementById(`view-${v}`).classList.add('hidden');
+ const btn = document.getElementById(`tab-${v}`);
+ btn.classList.remove('bg-amber-500', 'text-[#0B0D12]', 'shadow-sm');
+ btn.classList.add('text-gray-300', 'hover:text-white');
+ });
+
+ document.getElementById(`view-${tabName}`).classList.remove('hidden');
+ const activeBtn = document.getElementById(`tab-${tabName}`);
+ activeBtn.classList.remove('text-gray-300', 'hover:text-white');
+ activeBtn.classList.add('bg-amber-500', 'text-[#0B0D12]', 'shadow-sm');
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+
+ function openQuickPostMission() {
+ switchTab('register');
+ switchRegisterMode('mission');
+ }
+
+ function switchRegisterMode(mode) {
+ const driverForm = document.getElementById('driver-form');
+ const missionForm = document.getElementById('mission-form');
+ const btnDriver = document.getElementById('form-switch-driver');
+ const btnMission = document.getElementById('form-switch-mission');
+
+ if (mode === 'driver') {
+ driverForm.classList.remove('hidden');
+ missionForm.classList.add('hidden');
+ btnDriver.classList.add('bg-amber-500', 'text-[#0B0D12]');
+ btnDriver.classList.remove('text-gray-300');
+ btnMission.classList.remove('bg-amber-500', 'text-[#0B0D12]');
+ btnMission.classList.add('text-gray-300');
+ } else {
+ missionForm.classList.remove('hidden');
+ driverForm.classList.add('hidden');
+ btnMission.classList.add('bg-amber-500', 'text-[#0B0D12]');
+ btnMission.classList.remove('text-gray-300');
+ btnDriver.classList.remove('bg-amber-500', 'text-[#0B0D12]');
+ btnDriver.classList.add('text-gray-300');
+ }
+ }
+
+ function renderMissions() {
+ const permisFilter = document.getElementById('filter-mission-permis').value;
+ const sectorFilter = document.getElementById('filter-mission-sector').value;
+ const cityFilter = document.getElementById('filter-mission-city').value.toLowerCase().trim();
+
+ const filtered = missions.filter(m => {
+ const matchPermis = permisFilter === 'ALL' || m.permis === permisFilter;
+ const matchSector = sectorFilter === 'ALL' || m.sector === sectorFilter;
+ const matchCity = !cityFilter || m.city.toLowerCase().includes(cityFilter) || m.title.toLowerCase().includes(cityFilter);
+ return matchPermis && matchSector && matchCity;
+ });
+
+ document.getElementById('badge-missions-count').textContent = missions.length;
+ const container = document.getElementById('missions-list');
+
+ if (filtered.length === 0) {
+ container.innerHTML = `
+ <div class="col-span-full bg-[#151922] border border-[#262C3A] rounded-2xl p-8 text-center space-y-2">
+ <p class="text-white font-semibold">Aucune course ne correspond à ces filtres.</p>
+ <p class="text-xs text-gray-400">Essayez d'élargir la ville ou le type de permis.</p>
+ </div>
+ `;
+ return;
+ }
+
+ container.innerHTML = filtered.map(m => `
+ <article class="bg-[#151922] hover:bg-[#191E29] border border-[#262C3A] rounded-2xl p-5 flex flex-col justify-between gap-4 transition group">
+ <div class="space-y-3">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <div class="flex flex-wrap items-center gap-1.5">
+ <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-500 text-[#0B0D12]">
+ Permis ${m.permis}
+ </span>
+ <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 text-gray-200 border border-white/10">
+ ${m.sector}
+ </span>
+ ${m.urgent ? `<span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">Urgent</span>` : ''}
+ </div>
+ <span class="text-xs text-gray-400 font-medium">${m.company}</span>
+ </div>
+
+ <div>
+ <h3 class="font-display text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition">
+ ${m.title}
+ </h3>
+ <p class="text-xs text-gray-400 mt-1">${m.details}</p>
+ </div>
+
+ <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+ <div class="bg-[#0B0D12] rounded-xl p-2.5 border border-[#262C3A]">
+ <span class="block text-[10px] uppercase text-gray-500 font-semibold">Départ / Lieu</span>
+ <span class="text-gray-200 font-semibold">${m.city}</span>
+ </div>
+ <div class="bg-[#0B0D12] rounded-xl p-2.5 border border-[#262C3A]">
+ <span class="block text-[10px] uppercase text-gray-500 font-semibold">Dates</span>
+ <span class="text-gray-200 font-semibold">${m.dates}</span>
+ </div>
+ <div class="bg-[#0B0D12] rounded-xl p-2.5 border border-[#262C3A]">
+ <span class="block text-[10px] uppercase text-gray-500 font-semibold">Véhicule</span>
+ <span class="text-gray-200 font-semibold">${m.vehicle}</span>
+ </div>
+ <div class="bg-[#0B0D12] rounded-xl p-2.5 border border-[#262C3A]">
+ <span class="block text-[10px] uppercase text-gray-500 font-semibold">Cachet / Tarif</span>
+ <span class="text-emerald-400 font-bold">${m.pay}</span>
+ </div>
+ </div>
+ </div>
+
+ <button onclick="openApplyModal(${m.id})" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B0D12] font-display font-bold text-sm transition flex items-center justify-center gap-2 shadow-md shadow-amber-500/15 active:scale-[0.98]">
+ <span>Postuler / Me référencer</span>
+ <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ </button>
+ </article>
+ `).join('');
+ }
+
+ function renderDrivers() {
+ const availFilter = document.getElementById('filter-driver-avail').value;
+ const permisFilter = document.getElementById('filter-driver-permis').value;
+ const searchFilter = document.getElementById('filter-driver-search').value.toLowerCase().trim();
+
+ const filtered = drivers.filter(d => {
+ const matchAvail = availFilter === 'ALL' || (availFilter === 'AVAILABLE' && d.available) || (availFilter === 'ON_TOUR' && !d.available);
+ const matchPermis = permisFilter === 'ALL' || d.permis === permisFilter;
+ const matchSearch = !searchFilter ||
+ d.region.toLowerCase().includes(searchFilter) ||
+ d.specialties.toLowerCase().includes(searchFilter) ||
+ d.name.toLowerCase().includes(searchFilter);
+ return matchAvail && matchPermis && matchSearch;
+ });
+
+ document.getElementById('badge-drivers-count').textContent = drivers.length;
+ const container = document.getElementById('drivers-list');
+
+ if (filtered.length === 0) {
+ container.innerHTML = `
+ <div class="col-span-full bg-[#151922] border border-[#262C3A] rounded-2xl p-8 text-center">
+ <p class="text-white font-semibold">Aucun chauffeur trouvé avec ces critères.</p>
+ </div>
+ `;
+ return;
+ }
+
+ container.innerHTML = filtered.map(d => `
+ <article class="bg-[#151922] border border-[#262C3A] rounded-2xl p-5 flex flex-col justify-between gap-4">
+ <div class="space-y-3">
+ <div class="flex items-start justify-between gap-2">
+ <div class="flex items-center gap-3">
+ <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 border border-gray-600 flex items-center justify-center font-display font-bold text-amber-400 text-base">
+ ${d.name.charAt(0)}
+ </div>
+ <div>
+ <h3 class="font-display font-bold text-white text-base">${d.name}</h3>
+ <p class="text-xs text-gray-400">${d.region}</p>
+ </div>
+ </div>
+ <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+ Permis ${d.permis}
+ </span>
+ </div>
+
+ <div class="flex flex-wrap items-center gap-2">
+ ${d.available
+ ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+ <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+ Disponible maintenant
+ </span>`
+ : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+ <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+ En tournée (prochainement libre)
+ </span>`
+ }
+ <span class="text-[11px] text-gray-400 font-medium">${d.experience}</span>
+ </div>
+
+ <div class="bg-[#0B0D12] border border-[#262C3A] rounded-xl p-3 space-y-1.5 text-xs">
+ <div class="flex items-center justify-between text-gray-400">
+ <span>Statut :</span>
+ <span class="text-gray-200 font-semibold">${d.status}</span>
+ </div>
+ <div class="flex items-center justify-between text-gray-400">
+ <span>Documents :</span>
+ <span class="text-cyan-400 font-semibold">✓ FIMO/FCO & Carte Conducteur</span>
+ </div>
+ <p class="text-gray-300 pt-1 border-t border-[#262C3A] leading-relaxed">
+ ${d.specialties}
+ </p>
+ </div>
+ </div>
+
+ <button onclick="openContactDriverModal(${d.id})" class="w-full py-2.5 rounded-xl bg-[#1C222E] hover:bg-amber-500 hover:text-[#0B0D12] text-white border border-[#262C3A] hover:border-amber-500 font-bold text-xs sm:text-sm transition">
+ Contacter / Proposer une date
+ </button>
+ </article>
+ `).join('');
+ }
+
+ function handleMissionSubmit(e) {
+ e.preventDefault();
+ const formData = new FormData(e.target);
+ const newMission = {
+ id: Date.now(),
+ title: formData.get('title'),
+ sector: formData.get('sector'),
+ permis: formData.get('permis'),
+ vehicle: formData.get('permis') === 'CE' ? 'Semi-remorque / SPL' : 'Porteur Hayon / PL',
+ city: formData.get('city'),
+ dates: formData.get('dates'),
+ pay: formData.get('pay'),
+ company: formData.get('company'),
+ urgent: true,
+ details: formData.get('details') || "Contactez directement la régie pour les horaires précis."
+ };
+
+ missions.unshift(newMission);
+ e.target.reset();
+ renderMissions();
+ switchTab('missions');
+ showToast("Votre course est publiée !");
+ }
+
+ function openApplyModal(missionId) {
+ const m = missions.find(item => item.id === missionId);
+ if (!m) return;
+ document.getElementById('modal-badge').textContent = `Candidature • Permis ${m.permis}`;
+ document.getElementById('modal-title').textContent = m.title;
+ document.getElementById('modal-subtitle').textContent = `${m.company} • ${m.city} • ${m.dates}`;
+ document.getElementById('action-modal').classList.remove('hidden');
+ }
+
+ function openContactDriverModal(driverId) {
+ const d = drivers.find(item => item.id === driverId);
+ if (!d) return;
+ document.getElementById('modal-badge').textContent = `Mise en relation • Permis ${d.permis}`;
+ document.getElementById('modal-title').textContent = `Proposer une mission à ${d.name}`;
+ document.getElementById('modal-subtitle').textContent = `${d.region} • ${d.status}`;
+ document.getElementById('action-modal').classList.remove('hidden');
+ }
+
+ function closeModal() {
+ document.getElementById('action-modal').classList.add('hidden');
+ }
+
+ function showToast(msg) {
+ const toast = document.getElementById('toast');
+ document.getElementById('toast-message').textContent = msg;
+ toast.classList.remove('hidden');
+ toast.classList.add('flex');
+ setTimeout(() => {
+ toast.classList.add('hidden');
+ toast.classList.remove('flex');
+ }, 3800);
+ }
+
+ window.addEventListener('DOMContentLoaded', () => {
+ renderMissions();
+ renderDrivers();
+ });
+ </script>
+</body>
+</html>
